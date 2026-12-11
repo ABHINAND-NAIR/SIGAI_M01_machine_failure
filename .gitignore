@@ -1,0 +1,9 @@
+# dataset is not part of the submission
+data/
+*.csv
+
+# virtual environment
+.venv/
+
+# notebook checkpoints
+.ipynb_checkpoints/
