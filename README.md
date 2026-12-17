@@ -23,7 +23,7 @@ Keep in mind that only 3.39% of cycles actually fail. If a model just predicted 
 
 ## What I did
 
-1. Dropped the leakage. The dataset came with `TWF`, `HDF`, `PWF`, `OSF`, and `RNF` columns. These are flags for each failure type that are recorded *after* the diagnosis happens, which basically gives away the answer. I dropped these and the ID columns immediately so they wouldn't mess up the model.
+1. Dropped the leakage. The dataset came with `TWF`, `HDF`, `PWF`, `OSF`, and `RNF` columns. These are flags for each failure type that are recorded *after* the diagnosis happens. They are not an exact copy of the target: 27 of 10,000 rows disagree (`RNF` is the noisy one, appearing on 18 healthy rows), but the other four flags appear only on failures (330 of 339), so keeping them would still be reading the answer. I dropped these and the ID columns immediately so they wouldn't mess up the model.
 2. Data split. I used a 60/20/20 split. I used the 60% to train and tune, the 20% to figure out the decision threshold and feature selection, and the final 20% test set stayed untouched until the end.
 3. Handled imbalance. Because there are way more working cycles than failures, I used balanced class weights and focused on PR-AUC instead of just accuracy.
 4. Compared models. I tried out logistic regression, k-NN, decision trees, and a random forest using 5-fold stratified cross-validation. I went with the random forest in the end and tuned it.
